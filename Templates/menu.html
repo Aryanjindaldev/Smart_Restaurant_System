@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="nav_logo">
+                <img src = "../static/images/chef-hat.svg" alt = "Smart Restaurant Logo" width = "50">
+            </div>
+            <div class="nav_heading">
+                <h1>Smart Restaurant</h1>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-home-border">
+                <a href = "index.html">Home</a>
+            </div>
+            <div class="nav-menu-border">
+                <a href = "menu.html">Menu</a>
+            </div>
+            <div class="nav-about-border">
+                <a href="index.html#about">About</a>
+            </div>
+            <div class="nav-contact-border">
+                <a href = "#contact">Contact</a>
+            </div>
+            <div class="nav-cart-border">
+                <img src = "../static/images/cart.png" alt = "cart logo" width = "30">
+                <a href = "cart.html"><h4>Cart</h4></a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div class="menu-hero-section">
+            <div class="hero-heading-border">
+                <h2>Explore Our Menu</h2>
+            </div>
+            <div class="hero-description-border">
+                <p>Delicious food, made with love.</p>
+            </div>
+        </div>
+        <div class="food-search-section">
+            <div class="input-box-border">
+                <img src = "../static/images/search.png" alt = "search logo" width = "20">
+                <input id = "food-search" type="text" placeholder="search your favorite food...">
+            </div>
+            <div class="food-search-button">
+                <div class="search-button">
+                    <button>search</button>
+                </div>
+            </div>
+        </div>
+        <div class="food-category-section">
+            <div class="food-all-border">
+                <button>All</button>
+            </div>
+            <div class="food-pizza-border">
+                <button>Pizza</button>
+            </div>
+            <div class="food-burger-border">
+                <button>Burger</button>
+            </div>
+            <div class="food-pasta-border">
+                <button>Pasta</button>
+            </div>
+            <div class="food-snacks-border">
+                <button>Snacks</button>
+            </div>
+            <div class="food-drinks-border">
+                <button>Drinks</button>
+            </div>
+        </div>
+        <div class="food-items-section">
+            <article class="dish-pizza" data-category = "pizza">
+                <div class="dish-name-border">
+                    <h3>Cheese Pizza</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/pizza.jpg" alt = "Our Pizza Picture" width = "100">
+                </div>
+                
+                <div class="dish-description-border">
+                    <p>Freshly baked pizza topped with rich tomato sauce, melted mozzarella cheese and fresh basil.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹120</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+            <article class="dish-burger" data-category = "burger">
+                <div class="dish-name-border">
+                    <h3>Cheese Burger</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/burger.jpg" alt = "Our Burger Picture" width = "100">
+                </div>
+                
+                <div class="dish-description-border">
+                    <p>A delicious grilled burger layered with melted cheese, fresh lettuce, juicy tomato and our special sauce.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹70</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+            <article class="dish-pasta" data-category = "pasta">
+                <div class="dish-name-border">
+                    <h3>Cheese Pasta</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/pasta.jpg" alt = "Our Pasta Picture" width = "100">
+                </div>
+                
+                <div class="dish-description-border">
+                    <p>Rich and creamy Alfredo pasta tossed in a smooth white sauce with herbs and parmesan cheese.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹100</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+            <article class="dish-french-fries" data-category = "Snacks">
+                <div class="dish-name-border">
+                    <h3>French Fries</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/french-fries.jpg" alt = "Our French Fries Picture" width = "100">
+                </div>
+                <div class="dish-description-border">
+                    <p>Crispy golden potato fries, lightly seasoned and served hot for the perfect crunchy snack.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹80</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+            <article class="dish-sandwich" data-category = "Snacks">
+                <div class="dish-name-border">
+                    <h3>Veg Sandwich</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/sandwich.jpg" alt = "Our Sandwich Picture" width = "100">
+                </div>
+                
+                <div class="dish-description-border">
+                    <p>Fresh vegetables, creamy sauce and soft bread come together to make a delicious and satisfying sandwich.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹50</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+            <article class="dish-coffee" data-category = "drinks">
+                <div class="dish-name-border">
+                    <h3>Cold Coffee</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/cold-coffee.jpg" alt = "Our Cold Coffee Picture" width = "100">
+                </div>
+                
+                <div class="dish-description-border">
+                    <p>Smooth and creamy chilled coffee, blended with milk and sweetness for a refreshing treat.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹60</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+            <article class="dish-lemonade" data-category = "drinks">
+                <div class="dish-name-border">
+                    <h3>Lemonade</h3>
+                </div>
+                <div class="dish-image-border">
+                    <img src = "../static/images/lemonade.jpg" alt = "Our Lemonade Picture" width = "100">
+                </div>
+                
+                <div class="dish-description-border">
+                    <p>A refreshing blend of fresh lemon juice, chilled water and a touch of sweetness.</p>
+                </div>
+                <div class="dish-price-border">
+                    <p>price : ₹40</p>
+                </div>
+                <div class="dish-availability-border">
+                    <img src = "../static/images/circle.png" alt = "sign logo" width = "10">
+                    <h5>Available</h5>
+                </div>
+                <div class="cart-button-border">
+                    <button>Add to cart</button>
+                </div>
+            </article>
+        </div>
+        <div class="no-results-border">
+            <p>No Food Items Found!</p>
+            <p>Try Searching For Something Else.</p>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand-border">
+                <div class="restaurant-logo-border">
+                    <img src = "../static/images/chef-hat.svg" alt = "Restaurant Logo" width = "50">
+                </div>
+                <div class="restaurant-name-border">
+                    <h2>Smart Restaurant</h2>
+                </div>
+                <div class="restaurant-description-border">
+                    <p>Delicious food, fresh ingredients, and a memorable dining experience.</p>
+                </div>
+            </div>
+            <div class="footer-quick-links-border">
+                <div class="home-border">
+                    <a href = "index.html">home</a>
+                </div>
+                <div class="menu-border">
+                    <a href = "menu.html">menu</a>
+                </div>
+                <div class="about-border">
+                    <a href = "#about">about</a>
+                </div>
+            </div>
+            <div id = "contact" class="footer-contact-info-border">
+                <div class="contact-heading-border">
+                    <h2>Contact Us</h2>
+                </div>
+                <div class="restaurant-address-border">
+                    <h3>Address :</h3>
+                    <p>Kamla Nagar, Shamli, 247776</p>
+                </div>
+                <div class="restaurant-phone-border">
+                    <h3>Phone No. :</h3>
+                    <a href = "tel:+919857685985">Call us</a>
+                </div>
+                <div class="restaurant-email-border">
+                    <h3>Email ID :</h3>
+                    <a href = "mailto:smart-restaurant@gmail.com">Email us</a>
+                </div>
+                <div class="contact-social-links">
+                    <h3>Social Links</h3>
+                    <div class="social-insta-border">
+                        <h4>Instagram Link</h4>
+                        <a href = "#">Visit Instagram</a>
+                    </div>
+                    <div class="social-facebook-border">
+                        <h4>Facebook Link</h4>
+                        <a href = "#">Visit Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="copyright-text">
+                <p>2026 Smart Restaurant. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

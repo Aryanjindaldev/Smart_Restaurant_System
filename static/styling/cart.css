@@ -1,0 +1,604 @@
+
+/* =========================================
+   1. GENERAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101010;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. HEADER AND NAVBAR
+========================================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 7%;
+    background-color: #181818;
+    border-bottom: 1px solid #333333;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav_logo img {
+    width: 45px;
+}
+
+.nav_heading h1 {
+    color: #f5c542;
+    font-size: 25px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar a {
+    color: #ffffff;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #f5c542;
+}
+
+.nav-cart-border {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-cart-border img {
+    width: 25px;
+}
+
+
+/* =========================================
+   3. CART HERO SECTION
+========================================= */
+
+.cart-hero-section {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #181818;
+}
+
+.cart-heading-border h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    color: #f5c542;
+    margin-bottom: 10px;
+}
+
+.cart-description-border p {
+    color: #cccccc;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   4. CART MAIN SECTION
+========================================= */
+
+.cart-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 35px;
+    padding: 60px 7%;
+    align-items: start;
+}
+
+
+/* =========================================
+   5. CART ITEM CONTAINER
+========================================= */
+
+.cart-item-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.cart-item-container article {
+    display: grid;
+
+    grid-template-columns: 100px minmax(100px, 1fr) auto auto 35px;
+
+    grid-template-rows: auto auto;
+
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 2px;
+
+    padding: 20px;
+
+    background-color: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+
+    transition: border-color 0.3s ease;
+}
+
+.cart-item-container article:hover {
+    border-color: #f5c542;
+}
+
+
+/* =========================================
+   6. FOOD IMAGE
+========================================= */
+
+.dish-image-border {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.dish-image-border img {
+    width: 100px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   7. FOOD NAME AND PRICE
+========================================= */
+
+.dish-name-border {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.dish-name-border h3 {
+    color: #f5c542;
+    font-size: 17px;
+}
+
+.dish-price-border {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.dish-price-border p {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   8. QUANTITY CONTROLS
+========================================= */
+
+.quantity-control-border {
+    grid-column: 3;
+    grid-row: 1 / 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.quantity-control-border button {
+    width: 30px;
+    height: 30px;
+
+    border: 1px solid #f5c542;
+    border-radius: 6px;
+
+    background-color: transparent;
+    color: #f5c542;
+
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.quantity-control-border button:hover {
+    background-color: #f5c542;
+    color: #181818;
+}
+
+.quantity-border span {
+    font-weight: bold;
+}
+
+
+/* =========================================
+   9. ITEM TOTAL
+========================================= */
+
+.item-total-border {
+    grid-column: 4;
+    grid-row: 1 / 3;
+}
+
+.item-total-border p {
+    color: #f5c542;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   10. REMOVE ITEM BUTTON
+========================================= */
+
+.item-remove-border {
+    grid-column: 5;
+    grid-row: 1 / 3;
+}
+
+.item-remove-border button {
+    background-color: transparent;
+    border: none;
+}
+
+.item-remove-border img {
+    width: 22px;
+    transition: transform 0.3s ease;
+}
+
+.item-remove-border button:hover img {
+    transform: scale(1.15);
+}
+
+
+/* =========================================
+   11. ORDER SUMMARY
+========================================= */
+
+.order-summary-border {
+    padding: 25px;
+
+    background-color: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+
+    position: sticky;
+    top: 20px;
+}
+
+.summary-heading-border h3 {
+    color: #f5c542;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.subtotal-border,
+.gst-border,
+.total-summary-border {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.subtotal-border h4,
+.gst-border h4 {
+    color: #cccccc;
+    font-weight: normal;
+}
+
+.subtotal-border p,
+.gst-border p {
+    color: #ffffff;
+}
+
+.order-summary-border hr {
+    border: none;
+    border-top: 1px solid #444444;
+    margin: 20px 0;
+}
+
+.total-summary-border h3,
+.total-summary-border p {
+    color: #f5c542;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   12. CHECKOUT BUTTON
+========================================= */
+
+.checkout-border button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #f5c542;
+    color: #181818;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    transition: background-color 0.3s ease;
+}
+
+.checkout-border button:hover {
+    background-color: #e0ae25;
+}
+
+
+/* =========================================
+   13. CONTINUE SHOPPING
+========================================= */
+
+.continue-shopping {
+    text-align: center;
+    padding: 10px 20px 60px;
+}
+
+.continue-border a {
+    display: inline-block;
+    padding: 12px 25px;
+
+    border: 1px solid #f5c542;
+    border-radius: 8px;
+
+    color: #f5c542;
+    transition: all 0.3s ease;
+}
+
+.continue-border a:hover {
+    background-color: #f5c542;
+    color: #181818;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+footer {
+    background-color: #181818;
+    border-top: 1px solid #333333;
+    padding: 45px 7% 15px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 50px;
+    margin-bottom: 35px;
+}
+
+
+/* Footer Brand */
+
+.footer-brand-border {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.restaurant-logo-border img {
+    width: 45px;
+}
+
+.restaurant-name-border h2 {
+    color: #f5c542;
+}
+
+.restaurant-description-border p {
+    color: #cccccc;
+}
+
+
+/* Footer Quick Links */
+
+.footer-quick-links-border {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-quick-links-border a {
+    color: #cccccc;
+    text-transform: capitalize;
+    transition: color 0.3s ease;
+}
+
+.footer-quick-links-border a:hover {
+    color: #f5c542;
+}
+
+
+/* Footer Contact */
+
+.footer-contact-info-border {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-heading-border h2 {
+    color: #f5c542;
+    margin-bottom: 10px;
+}
+
+.footer-contact-info-border h3 {
+    color: #f5c542;
+    font-size: 15px;
+}
+
+.footer-contact-info-border p,
+.footer-contact-info-border a {
+    color: #cccccc;
+}
+
+.footer-contact-info-border a:hover {
+    color: #f5c542;
+}
+
+.contact-social-links {
+    margin-top: 10px;
+}
+
+.contact-social-links h3 {
+    margin-bottom: 8px;
+}
+
+
+/* Copyright */
+
+.copyright {
+    border-top: 1px solid #333333;
+    padding-top: 18px;
+    text-align: center;
+}
+
+.copyright-text p {
+    color: #999999;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   15. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .cart-section {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary-border {
+        position: static;
+    }
+
+    .cart-item-container article {
+        grid-template-columns: 90px minmax(100px, 1fr) auto auto 35px;
+        column-gap: 12px;
+    }
+
+    .dish-image-border img {
+        width: 90px;
+        height: 80px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =========================================
+   16. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .navbar {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav_heading h1 {
+        font-size: 21px;
+    }
+
+    .cart-hero-section {
+        padding: 45px 15px;
+    }
+
+    .cart-section {
+        padding: 35px 15px;
+        gap: 25px;
+    }
+
+    .cart-item-container article {
+        grid-template-columns: 75px minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto;
+        gap: 8px 12px;
+        padding: 15px;
+    }
+
+    .dish-image-border {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .dish-image-border img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .dish-name-border {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .dish-price-border {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .quantity-control-border {
+        grid-column: 1 / 3;
+        grid-row: 3;
+        justify-content: flex-start;
+        margin-top: 8px;
+    }
+
+    .item-total-border {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    .item-remove-border {
+        grid-column: 2;
+        grid-row: 4;
+        justify-self: end;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    footer {
+        padding: 35px 20px 15px;
+    }
+}

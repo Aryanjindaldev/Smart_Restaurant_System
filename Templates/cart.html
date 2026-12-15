@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cart Page</title>
+    <link rel="stylesheet" href="../static/styling/cart.css">
 </head>
 <body>
     <header>
@@ -53,24 +54,24 @@
                         <h3>Cheese Pizza</h3>
                     </div>
                     <div class="dish-price-border">
-                        <p>price : ₹120</p>
+                        <p>₹120</p>
                     </div>
                     <div class="quantity-control-border">
                         <div class="reduce-quantity">
-                            <button>-</button>
+                            <button type="button">-</button>
                         </div>
                         <div class="quantity-border">
-                            <button>1</button>
+                            <span>1</span>
                         </div>
                         <div class="increase-quantity">
-                            <button>+</button>
+                            <button type="button">+</button>
                         </div>
                     </div>
                     <div class="item-total-border">
-                        <p>price : ₹120</p>
+                        <p>₹120</p>
                     </div>
                     <div class="item-remove-border">
-                        <button><img src = "../static/images/delete.png" alt = "remove button" width = "20"></button>
+                        <button type="button"><img src = "../static/images/delete.png" alt = "remove button" width = "20"></button>
                     </div>
                 </article>
                 <article class="dish-burger" data-category = "burger">
@@ -81,24 +82,24 @@
                         <h3>Cheese Burger</h3>
                     </div>
                     <div class="dish-price-border">
-                        <p>price : ₹70</p>
+                        <p>₹70</p>
                     </div>
                     <div class="quantity-control-border">
                         <div class="reduce-quantity">
-                            <button>-</button>
+                            <button type="button">-</button>
                         </div>
                         <div class="quantity-border">
-                            <button>1</button>
+                            <span>1</span>
                         </div>
                         <div class="increase-quantity">
-                            <button>+</button>
+                            <button type="button">+</button>
                         </div>
                     </div>
                     <div class="item-total-border">
-                        <p>price : ₹70</p>
+                        <p>₹70</p>
                     </div>
                     <div class="item-remove-border">
-                        <button><img src = "../static/images/delete.png" alt = "remove button" width = "20"></button>
+                        <button type="button"><img src = "../static/images/delete.png" alt = "remove button" width = "20"></button>
                     </div>
                 </article>
             </div>
@@ -120,7 +121,7 @@
                     <p>₹220</p>
                 </div>
                 <div class="checkout-border">
-                    <button>Proceed to checkout</button>
+                    <button type="button" id="checkout-button">Proceed to checkout</button>
                 </div>
             </div>
         </section>

@@ -1,0 +1,685 @@
+
+/* ==============================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111315;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* ==============================
+   MAIN LAYOUT
+================================= */
+
+main {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 55px);
+}
+
+/* ==============================
+   SIDEBAR
+================================= */
+
+.sidebar-border {
+    width: 250px;
+    min-width: 250px;
+    background-color: #191c1f;
+    border-right: 1px solid #303438;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.logo-container img {
+    width: 38px;
+    height: 38px;
+}
+
+.logo-container h2 {
+    font-size: 19px;
+    color: #f4bd43;
+}
+
+.sidebar-content-border {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.sidebar-content-border > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 12px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.sidebar-content-border > div:hover {
+    background-color: #303438;
+}
+
+.sidebar-content-border img {
+    width: 25px;
+    height: 25px;
+}
+
+.sidebar-content-border a {
+    font-size: 14px;
+    color: #d5d5d5;
+}
+
+.dashboard-border {
+    background-color: #f4bd43;
+}
+
+.dashboard-border a {
+    color: #171717;
+    font-weight: bold;
+}
+
+.sidebar-bottom {
+    border-top: 1px solid #383c40;
+    padding-top: 20px;
+}
+
+.sidebar-bottom .logo-container {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0;
+}
+
+.sidebar-bottom .logo-container img {
+    width: 32px;
+    height: 32px;
+}
+
+.sidebar-bottom p {
+    color: #a5a5a5;
+    font-size: 12px;
+}
+
+/* ==============================
+   MAIN DASHBOARD AREA
+================================= */
+
+.main-dashboard-border {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 30px;
+}
+
+/* ==============================
+   TOP NAVBAR
+================================= */
+
+.top-navbar-border {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #303438;
+}
+
+.menu-icon-border {
+    display: flex;
+    align-items: center;
+}
+
+.menu-icon-border img {
+    width: 25px;
+}
+
+.dashboard-heading-border {
+    flex: 1;
+}
+
+.dashboard-heading-border h2 {
+    font-size: 23px;
+}
+
+.notification-icon-border img {
+    width: 25px;
+}
+
+.admin-profile-border {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 15px;
+    border-left: 1px solid #444;
+}
+
+.admin-profile-border img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.admin-profile-border h4 {
+    font-size: 14px;
+}
+
+/* ==============================
+   WELCOME SECTION
+================================= */
+
+.welcome-border {
+    padding: 25px 0;
+}
+
+.welcome-border h5 {
+    color: #c7c7c7;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+/* ==============================
+   OVERVIEW CARDS
+================================= */
+
+.dashboard-overview-border {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.dashboard-overview-border > div {
+    background-color: #1c2023;
+    border: 1px solid #33383c;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.dashboard-overview-border > div:hover {
+    border-color: #f4bd43;
+    transform: translateY(-3px);
+}
+
+.dashboard-overview-border img {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 12px;
+}
+
+.dashboard-overview-border h4 {
+    font-size: 13px;
+    color: #b7b7b7;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.dashboard-overview-border h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.dashboard-overview-border h5 {
+    font-size: 12px;
+    color: #65c98b;
+    font-weight: normal;
+}
+
+/* ==============================
+   DASHBOARD DETAILS
+================================= */
+
+.dashboard-details-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.recent-order-border,
+.notification-section-border {
+    background-color: #1c2023;
+    border: 1px solid #33383c;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.recent-order-border > img,
+.notification-section-border > img {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.recent-order-border h3,
+.notification-section-border h3 {
+    display: inline-block;
+    font-size: 17px;
+    vertical-align: middle;
+}
+
+/* ==============================
+   VIEW BUTTONS
+================================= */
+
+.view-order,
+.view.notifications {
+    background-color: transparent;
+    color: #f4bd43;
+    border: 1px solid #f4bd43;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.view-order {
+    float: right;
+}
+
+.view-order:hover,
+.view.notifications:hover {
+    background-color: #f4bd43;
+    color: #171717;
+}
+
+/* ==============================
+   RECENT ORDERS TABLE
+================================= */
+
+.order-table-border {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.order-table-border th {
+    color: #a9a9a9;
+    font-size: 12px;
+    font-weight: normal;
+    padding: 13px 10px;
+    border-bottom: 1px solid #3a3e42;
+}
+
+.order-table-border td {
+    color: #e1e1e1;
+    font-size: 12px;
+    padding: 16px 10px;
+    border-bottom: 1px solid #303438;
+}
+
+.order-table-border tr:last-child td {
+    border-bottom: none;
+}
+
+.order-table-border td img {
+    width: 17px;
+    height: 17px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.order-table-border td:last-child {
+    color: #f4bd43;
+    white-space: nowrap;
+}
+
+/* ==============================
+   NOTIFICATIONS
+================================= */
+
+.view.notifications {
+    float: right;
+}
+
+.notification-list-border {
+    margin-top: 25px;
+}
+
+.notification-list-border > div {
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #34383c;
+}
+
+.notification-list-border > div:last-child {
+    border-bottom: none;
+}
+
+.notification-list-border img {
+    width: 9px;
+    height: 9px;
+}
+
+.notification-list-border h5 {
+    font-size: 12px;
+    color: #e8e8e8;
+}
+
+.notification-list-border p {
+    grid-column: 2;
+    font-size: 12px;
+    color: #f4bd43;
+}
+
+.notification-list-border h6 {
+    grid-column: 3;
+    grid-row: 1;
+    color: #999;
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.notification-list-border > div h5:last-child {
+    grid-column: 3;
+    grid-row: 2;
+    text-align: right;
+    color: #65c98b;
+}
+
+/* ==============================
+   BOTTOM DASHBOARD SECTION
+================================= */
+
+.bottom-dashboard-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.quick-actions-border,
+.restaurant-promotion-border {
+    background-color: #1c2023;
+    border: 1px solid #33383c;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.quick-actions-border > h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   QUICK ACTION BUTTONS
+================================= */
+
+.quick-actions-border button {
+    width: 100%;
+    background-color: #252a2e;
+    border: 1px solid #3a3f43;
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: #ffffff;
+    transition: 0.3s ease;
+}
+
+.quick-actions-border button:hover {
+    border-color: #f4bd43;
+    background-color: #303438;
+}
+
+.quick-actions-border button img {
+    width: 30px;
+    height: 30px;
+}
+
+.quick-actions-border button h4 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.quick-actions-border button p {
+    font-size: 11px;
+    color: #a9a9a9;
+}
+
+/* ==============================
+   RESTAURANT PROMOTION
+================================= */
+
+.restaurant-promotion-border {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(145deg, #29251b, #1c2023);
+}
+
+.restaurant-promotion-border img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.restaurant-promotion-border h3 {
+    color: #f4bd43;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+/* ==============================
+   FOOTER
+================================= */
+
+footer {
+    background-color: #191c1f;
+    border-top: 1px solid #303438;
+    padding: 18px;
+    text-align: center;
+}
+
+.copyright-text p {
+    color: #999;
+    font-size: 12px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar-border {
+        width: 210px;
+        min-width: 210px;
+        padding: 20px 12px;
+    }
+
+    .main-dashboard-border {
+        padding: 20px;
+    }
+
+    .dashboard-overview-border {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-details-section {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-dashboard-section {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    main {
+        flex-direction: column;
+    }
+
+    .sidebar-border {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .sidebar-border > .logo-container {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-content-border {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .sidebar-content-border > div {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .sidebar-content-border img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .sidebar-content-border a {
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-dashboard-border {
+        padding: 18px 14px;
+    }
+
+    .top-navbar-border {
+        gap: 12px;
+    }
+
+    .dashboard-heading-border h2 {
+        font-size: 18px;
+    }
+
+    .admin-profile-border {
+        padding-left: 8px;
+    }
+
+    .admin-profile-border h4 {
+        font-size: 12px;
+    }
+
+    .dashboard-overview-border {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .dashboard-overview-border > div {
+        padding: 14px;
+    }
+
+    .dashboard-overview-border h3 {
+        font-size: 21px;
+    }
+
+    .recent-order-border,
+    .notification-section-border,
+    .quick-actions-border,
+    .restaurant-promotion-border {
+        padding: 15px;
+    }
+
+    .recent-order-border {
+        overflow-x: auto;
+    }
+
+    .order-table-border {
+        min-width: 600px;
+    }
+
+    .recent-order-border h3,
+    .notification-section-border h3 {
+        font-size: 15px;
+    }
+
+    .view-order,
+    .view.notifications {
+        float: none;
+        display: block;
+        margin-top: 15px;
+    }
+
+    .restaurant-promotion-border img {
+        height: 180px;
+    }
+
+}
+
+/* ==============================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+
+    .sidebar-content-border {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-overview-border {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-profile-border h4 {
+        display: none;
+    }
+
+}

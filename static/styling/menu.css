@@ -1,0 +1,701 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* =====================================
+   2. HEADER AND NAVBAR
+===================================== */
+
+header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    background-color: #1c1c1c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #333333;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav_logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.nav_heading h1 {
+    font-size: 25px;
+    color: #f5c542;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #f5c542;
+}
+
+.nav-cart-border {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-cart-border img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.nav-cart-border h4 {
+    font-size: 15px;
+}
+
+
+/* =====================================
+   3. MENU HERO SECTION
+===================================== */
+
+/* .menu-hero-section {
+    text-align: center;
+    padding: 65px 7%;
+    background-color: #181818;
+} */
+
+.menu-hero-section {
+    text-align: center;
+    padding: 65px 7%;
+    background-image: url("../images/main_bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.menu-hero-section .hero-heading-border h2 {
+    font-size: clamp(32px, 4vw, 45px);
+    color: #f5c542;
+    margin-bottom: 10px;
+}
+
+.menu-hero-section .hero-description-border p {
+    font-size: 17px;
+    color: #cccccc;
+}
+
+
+/* =====================================
+   4. FOOD SEARCH SECTION
+===================================== */
+
+.food-search-section {
+    width: 100%;
+    max-width: 750px;
+    margin: 45px auto 25px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.input-box-border {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: #202020;
+    border: 1px solid #444444;
+    border-radius: 8px;
+}
+
+.input-box-border img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.input-box-border input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.input-box-border input::placeholder {
+    color: #999999;
+}
+
+.input-box-border:focus-within {
+    border-color: #f5c542;
+}
+
+.food-search-button .search-button button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5c542;
+    color: #171717;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.food-search-button .search-button button:hover {
+    background-color: #e0ad22;
+}
+
+
+/* =====================================
+   5. FOOD CATEGORY SECTION
+===================================== */
+
+.food-category-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 20px 6%;
+    margin-bottom: 25px;
+}
+
+.food-category-section button {
+    min-width: 90px;
+    padding: 10px 20px;
+    border: 1px solid #444444;
+    border-radius: 25px;
+    background-color: #202020;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.food-category-section button:hover {
+    background-color: #f5c542;
+    border-color: #f5c542;
+    color: #171717;
+}
+
+
+/* =====================================
+   6. FOOD ITEMS SECTION
+===================================== */
+
+.food-items-section {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 20px 7% 70px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+
+/* Individual Food Cards */
+
+.dish-pizza,
+.dish-burger,
+.dish-pasta,
+.dish-french-fries,
+.dish-sandwich,
+.dish-coffee,
+.dish-lemonade {
+    min-width: 0;
+    padding: 20px;
+    background-color: #202020;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dish-pizza:hover,
+.dish-burger:hover,
+.dish-pasta:hover,
+.dish-french-fries:hover,
+.dish-sandwich:hover,
+.dish-coffee:hover,
+.dish-lemonade:hover {
+    transform: translateY(-5px);
+    border-color: #f5c542;
+}
+
+
+/* Food Name */
+
+.dish-name-border h3 {
+    font-size: 21px;
+    color: #f5c542;
+    margin-bottom: 15px;
+}
+
+
+/* Food Image */
+
+.dish-image-border {
+    width: 100%;
+    height: 190px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: 9px;
+    background-color: #303030;
+}
+
+.dish-image-border img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Food Description */
+
+.dish-description-border {
+    flex-grow: 1;
+}
+
+.dish-description-border p {
+    color: #cccccc;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* Food Price */
+
+.dish-price-border p {
+    color: #f5c542;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+
+/* Availability */
+
+.dish-availability-border {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.dish-availability-border img {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+}
+
+.dish-availability-border h5 {
+    color: #4ade80;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Add To Cart Button */
+
+.cart-button-border {
+    width: 100%;
+}
+
+.cart-button-border button {
+    width: 100%;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 7px;
+    background-color: #f5c542;
+    color: #171717;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cart-button-border button:hover {
+    background-color: #e0ad22;
+}
+
+
+/* =====================================
+   7. NO RESULTS MESSAGE
+===================================== */
+
+.no-results-border {
+    display: none;
+    text-align: center;
+    padding: 35px 15px;
+    color: #cccccc;
+}
+
+.no-results-border p:first-child {
+    color: #f5c542;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   8. FOOTER
+===================================== */
+
+footer {
+    background-color: #101010;
+    padding: 55px 7% 0;
+    border-top: 1px solid #333333;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr 1.3fr;
+    gap: 45px;
+    max-width: 1200px;
+    margin: auto;
+    padding-bottom: 40px;
+}
+
+.footer-brand-border {
+    max-width: 350px;
+}
+
+.restaurant-logo-border img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.restaurant-name-border h2 {
+    color: #f5c542;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.restaurant-description-border p {
+    color: #bbbbbb;
+    font-size: 14px;
+}
+
+.footer-quick-links-border {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-quick-links-border a {
+    color: #cccccc;
+    font-size: 15px;
+    text-transform: capitalize;
+    transition: color 0.3s ease;
+}
+
+.footer-quick-links-border a:hover {
+    color: #f5c542;
+}
+
+.contact-heading-border h2 {
+    color: #f5c542;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.restaurant-address-border,
+.restaurant-phone-border,
+.restaurant-email-border,
+.contact-social-links {
+    margin-bottom: 15px;
+}
+
+.restaurant-address-border h3,
+.restaurant-phone-border h3,
+.restaurant-email-border h3,
+.contact-social-links h3 {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.restaurant-address-border p,
+.restaurant-phone-border a,
+.restaurant-email-border a,
+.social-insta-border a,
+.social-facebook-border a {
+    color: #bbbbbb;
+    font-size: 14px;
+}
+
+.footer-contact-info-border a:hover {
+    color: #f5c542;
+}
+
+.social-insta-border,
+.social-facebook-border {
+    margin-top: 8px;
+}
+
+.social-insta-border h4,
+.social-facebook-border h4 {
+    color: #dddddd;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.copyright {
+    border-top: 1px solid #333333;
+    text-align: center;
+    padding: 18px 0;
+}
+
+.copyright-text p {
+    color: #999999;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   9. TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 900px) {
+
+    header {
+        justify-content: center;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .food-items-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* =====================================
+   10. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        padding: 18px 5%;
+        gap: 18px;
+    }
+
+    .nav_heading h1 {
+        font-size: 22px;
+    }
+
+    .navbar {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .nav-cart-border {
+        gap: 5px;
+    }
+
+    .nav-cart-border img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .menu-hero-section {
+        padding: 50px 6%;
+    }
+
+    .menu-hero-section .hero-heading-border h2 {
+        font-size: 32px;
+    }
+
+    .menu-hero-section .hero-description-border p {
+        font-size: 15px;
+    }
+
+    .food-search-section {
+        margin-top: 30px;
+        gap: 8px;
+    }
+
+    .input-box-border {
+        padding: 11px;
+        gap: 8px;
+    }
+
+    .input-box-border input {
+        font-size: 13px;
+    }
+
+    .food-search-button .search-button button {
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    .food-category-section {
+        gap: 10px;
+        padding: 15px 5%;
+    }
+
+    .food-category-section button {
+        min-width: 75px;
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .food-items-section {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        padding: 15px 6% 55px;
+    }
+
+    .dish-image-border {
+        height: 220px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-brand-border {
+        margin: auto;
+    }
+
+    .restaurant-logo-border img {
+        margin: 0 auto 10px;
+    }
+
+    .footer-quick-links-border {
+        align-items: center;
+    }
+
+}
+
+
+/* =====================================
+   11. SMALL MOBILE DEVICES
+===================================== */
+
+@media (max-width: 380px) {
+
+    .nav_heading h1 {
+        font-size: 19px;
+    }
+
+    .nav_logo img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .navbar {
+        gap: 10px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .menu-hero-section .hero-heading-border h2 {
+        font-size: 27px;
+    }
+
+    .food-search-section {
+        padding: 0 12px;
+    }
+
+    .input-box-border input {
+        font-size: 12px;
+    }
+
+    .food-search-button .search-button button {
+        padding: 10px;
+    }
+
+    .food-category-section button {
+        min-width: 68px;
+        padding: 8px 11px;
+    }
+
+    .dish-image-border {
+        height: 190px;
+    }
+
+}

@@ -1,0 +1,333 @@
+
+/* =========================================
+   1. GENERAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #101010;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. MAIN CONTAINER
+========================================= */
+
+main {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 40px 35px;
+
+    background-color: #1b1b1b;
+    border: 1px solid #383838;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================
+   3. RESTAURANT LOGO AND HEADING
+========================================= */
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+.main_logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+
+    margin-bottom: 10px;
+}
+
+.main_heading h1 {
+    color: #f5c542;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.main-description-border p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   4. LOGIN HEADING SECTION
+========================================= */
+
+.user-login-border {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.login-logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+
+    margin-bottom: 10px;
+}
+
+.login-heading-border h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.login-description-border p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   5. FORM AND INPUT FIELDS
+========================================= */
+
+form {
+    width: 100%;
+}
+
+.input-credentials-border {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.username-border,
+.password-border {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 0 13px;
+
+    background-color: #252525;
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    transition: border-color 0.3s ease;
+}
+
+.username-border:focus-within,
+.password-border:focus-within {
+    border-color: #f5c542;
+}
+
+
+/* Input Icons */
+
+.email-logo-border img,
+.password-logo-border img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+/* Input Fields */
+
+.username-border input,
+.password-border input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 12px;
+
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.username-border input::placeholder,
+.password-border input::placeholder {
+    color: #999999;
+}
+
+
+/* Password Hide Icon */
+
+.password-hide-border {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.password-hide-border img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   6. REMEMBER ME AND FORGOT PASSWORD
+========================================= */
+
+.remember-me-border {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 20px;
+
+    color: #cccccc;
+    font-size: 13px;
+}
+
+.remember-me-border input {
+    accent-color: #f5c542;
+    cursor: pointer;
+}
+
+.forget-password-border {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.forget-password-border a {
+    color: #f5c542;
+    font-size: 13px;
+
+    transition: color 0.3s ease;
+}
+
+.forget-password-border a:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   7. LOGIN BUTTON
+========================================= */
+
+.login-button-border {
+    margin-top: 25px;
+}
+
+.login-button-border button {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #f5c542;
+    color: #181818;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.login-button-border button:hover {
+    background-color: #e0ae25;
+    transform: translateY(-2px);
+}
+
+.login-button-border button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.login-button-border button h4 {
+    font-size: 16px;
+}
+
+
+/* =========================================
+   8. BACK TO WEBSITE LINK
+========================================= */
+
+.back-link-border {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back-link-border a {
+    color: #cccccc;
+    font-size: 14px;
+
+    transition: color 0.3s ease;
+}
+
+.back-link-border a:hover {
+    color: #f5c542;
+}
+
+
+/* =========================================
+   9. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 15px;
+    }
+
+    main {
+        padding: 30px 22px;
+    }
+
+    .main_heading h1 {
+        font-size: 24px;
+    }
+
+    .login-heading-border h2 {
+        font-size: 22px;
+    }
+
+    .username-border,
+    .password-border {
+        min-height: 48px;
+    }
+}

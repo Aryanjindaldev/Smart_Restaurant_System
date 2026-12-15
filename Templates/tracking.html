@@ -3,15 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Owner Dashboard</title>
+    <title>Track Order</title>
+    <link rel="stylesheet" href="../static/styling/tracking.css">
 </head>
 <body>
+    <header>
+        <div class="logo-container">
+            <div class="nav_logo">
+                <img src = "../static/images/chef-hat.svg" alt = "Smart Restaurant Logo" width = "50">
+            </div>
+            <div class="nav_heading">
+                <h1>Smart Restaurant</h1>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="nav-home-border">
+                <a href = "index.html">Home</a>
+            </div>
+            <div class="nav-menu-border">
+                <a href = "menu.html">Menu</a>
+            </div>
+            <div class="nav-about-border">
+                <a href="about.html">About</a>
+            </div>
+            <div class="nav-contact-border">
+                <a href = "#contact">Contact</a>
+            </div>
+            <div class="nav-cart-border">
+                <img src = "../static/images/cart.png" alt = "cart logo" width = "30">
+                <a href = "cart.html"><h4>Cart</h4></a>
+            </div>
+        </nav>
+    </header>
     <main>
-        <section class="sidebar-border">
-            <div class="logo-container">
-                <img src=""
+        <section class="tracking-hero-section">
+            <h2>Track Your Order</h2>
+            <p>Stay updated on your food preparation journey.</p>
+        </section>
+        <section class="order-info-section">
+            <div class="order-id-border">
+                <h3>Order ID</h3>
+                <p>#3F6FE76</p>
+            </div>
+            <div class="order-date-border">
+                <h3>Order Date</h3>
+                <p>15 DEC 2026</p>
+            </div>
+            <div class="order-total-border">
+                <h3>Order Total</h3>
+                <p>₹459</p>
+            </div>
+        </section>
+        <section class="order-progress-section">
+            <div class="main-heading-border">
+                <h3>Order Status</h3>
+            </div>
+            <div class="main-status-bar">
+                <div class="received-border completed">
+                    <h4>Order Received</h4>
+                    <p>Order Placed Successfully</p>
+                </div>
+                <div class="accepted-border completed">
+                    <h4>Order Accepted</h4>
+                    <p>Restaurant Accepted Your Order</p>
+                </div>
+                <div class="preparing-border active">
+                    <h4>Preparing</h4>
+                    <p>Order Is Preparing</p>
+                </div>
+                <div class="ready-border">
+                    <h4>Order Ready</h4>
+                    <p>Order Is Ready</p>
+                </div>
+                <div class="served-border">
+                    <h4>Order Served</h4>
+                    <p>Order Served Successfully</p>
+                </div>
+                <div class="completed-border">
+                    <h4>Order Completed</h4>
+                    <p>Order Completed Successfully</p>
+                </div>
+            </div>
+        </section>
+        <section class="order-summary-section">
+            <div class="main-heading">
+                <h3>Order Summary</h3>
+            </div>
+            <div class="items-section">
+                <article class="dish-pizza" data-category = "pizza">
+                <div class="dish-image-border">
+                    <img src = "../static/images/pizza.jpg" alt = "Our Pizza Picture" width = "100">
+                </div>
+                <div class="dish-name-border">
+                    <h3>Cheese Pizza</h3>
+                </div>
+                <div class="dish-price-border">
+                    <p>₹120</p>
+                </div>
+                <div class="dish-quantiy-border">
+                    <p>Quantity:<span>1</span></p>
+                </div>
+            </article>
+            <article class="dish-burger" data-category = "burger">
+                <div class="dish-image-border">
+                    <img src = "../static/images/burger.jpg" alt = "Our Burger Picture" width = "100">
+                </div>
+                <div class="dish-name-border">
+                    <h3>Cheese Burger</h3>
+                </div>
+                <div class="dish-price-border">
+                    <p>₹70</p>
+                </div>
+                <div class="dish-quantity-border">
+                    <p>Quantity:<span>1</span></p>
+                </div>
+            </article>
             </div>
         </section>
     </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand-border">
+                <div class="restaurant-logo-border">
+                    <img src = "../static/images/chef-hat.svg" alt = "Restaurant Logo" width = "50">
+                </div>
+                <div class="restaurant-name-border">
+                    <h2>Smart Restaurant</h2>
+                </div>
+                <div class="restaurant-description-border">
+                    <p>Delicious food, fresh ingredients, and a memorable dining experience.</p>
+                </div>
+            </div>
+            <div class="footer-quick-links-border">
+                <div class="home-border">
+                    <a href = "index.html">home</a>
+                </div>
+                <div class="menu-border">
+                    <a href = "menu.html">menu</a>
+                </div>
+                <div class="about-border">
+                    <a href = "about.html">about</a>
+                </div>
+            </div>
+            <div id = "contact" class="footer-contact-info-border">
+                <div class="contact-heading-border">
+                    <h2>Contact Us</h2>
+                </div>
+                <div class="restaurant-address-border">
+                    <h3>Address :</h3>
+                    <p>Kamla Nagar, Shamli, 247776</p>
+                </div>
+                <div class="restaurant-phone-border">
+                    <h3>Phone No. :</h3>
+                    <a href = "tel:+919857685985">Call us</a>
+                </div>
+                <div class="restaurant-email-border">
+                    <h3>Email ID :</h3>
+                    <a href = "mailto:smart-restaurant@gmail.com">Email us</a>
+                </div>
+                <div class="contact-social-links">
+                    <h3>Social Links</h3>
+                    <div class="social-insta-border">
+                        <h4>Instagram Link</h4>
+                        <a href = "#">Visit Instagram</a>
+                    </div>
+                    <div class="social-facebook-border">
+                        <h4>Facebook Link</h4>
+                        <a href = "#">Visit Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="copyright-text">
+                <p>2026 Smart Restaurant. All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

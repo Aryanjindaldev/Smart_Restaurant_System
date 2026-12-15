@@ -1,0 +1,705 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #111315;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* =================================
+   HEADER AND NAVBAR
+================================= */
+
+header {
+    width: 100%;
+    background-color: #191c1f;
+    border-bottom: 1px solid #303438;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav_logo img {
+    width: 45px;
+    height: 45px;
+}
+
+.nav_heading h1 {
+    color: #f4bd43;
+    font-size: 23px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar a {
+    color: #dddddd;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #f4bd43;
+}
+
+.nav-cart-border {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-cart-border img {
+    width: 25px;
+    height: 25px;
+}
+
+.nav-cart-border h4 {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 35px;
+}
+
+/* =================================
+   TRACKING HERO SECTION
+================================= */
+
+.tracking-hero-section {
+    text-align: center;
+    padding: 65px 20px 45px;
+}
+
+.tracking-hero-section h2 {
+    color: #f4bd43;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.tracking-hero-section p {
+    color: #b5b5b5;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* =================================
+   ORDER INFORMATION SECTION
+================================= */
+
+.order-info-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.order-info-section > div {
+    background-color: #1c2023;
+    border: 1px solid #34393d;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.order-info-section > div:hover {
+    border-color: #f4bd43;
+    transform: translateY(-3px);
+}
+
+.order-info-section h3 {
+    color: #aaaaaa;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.order-info-section p {
+    color: #f4bd43;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* =================================
+   ORDER PROGRESS SECTION
+================================= */
+
+.order-progress-section {
+    background-color: #1c2023;
+    border: 1px solid #34393d;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 45px;
+}
+
+.main-heading-border {
+    margin-bottom: 40px;
+}
+
+.main-heading-border h3 {
+    font-size: 23px;
+    color: #f4bd43;
+}
+
+/* Progress layout */
+
+.main-status-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    position: relative;
+}
+
+/* Each progress stage */
+
+.main-status-bar > div {
+    position: relative;
+    text-align: center;
+    padding: 45px 8px 10px;
+}
+
+/* Progress circle */
+
+.main-status-bar > div::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    border: 2px solid #62676b;
+    border-radius: 50%;
+    background-color: #1c2023;
+    z-index: 2;
+}
+
+/* Progress connecting line */
+
+.main-status-bar > div::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: calc(100% + 12px);
+    height: 2px;
+    background-color: #50565a;
+    z-index: 1;
+}
+
+/* Hide line after final stage */
+
+.main-status-bar > div:last-child::after {
+    display: none;
+}
+
+/* Completed stages */
+
+.main-status-bar > div.completed::before {
+    background-color: #f4bd43;
+    border-color: #f4bd43;
+}
+
+.main-status-bar > div.completed::after {
+    background-color: #f4bd43;
+}
+
+/* Active stage */
+
+.main-status-bar > div.active::before {
+    background-color: #1c2023;
+    border: 5px solid #f4bd43;
+    box-shadow: 0 0 0 5px rgba(244, 189, 67, 0.15);
+}
+
+.main-status-bar h4 {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #e5e5e5;
+}
+
+.main-status-bar p {
+    color: #999999;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.main-status-bar > div.completed h4,
+.main-status-bar > div.active h4 {
+    color: #f4bd43;
+}
+
+/* =================================
+   ORDER SUMMARY SECTION
+================================= */
+
+.order-summary-section {
+    margin-bottom: 50px;
+}
+
+.main-heading {
+    margin-bottom: 22px;
+}
+
+.main-heading h3 {
+    color: #f4bd43;
+    font-size: 23px;
+}
+
+.items-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Individual food item */
+
+.items-section article {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 22px;
+    background-color: #1c2023;
+    border: 1px solid #34393d;
+    border-radius: 12px;
+    padding: 18px 22px;
+    transition: 0.3s ease;
+}
+
+.items-section article:hover {
+    border-color: #f4bd43;
+}
+
+/* Food image */
+
+.dish-image-border img {
+    width: 95px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* Food name */
+
+.dish-name-border h3 {
+    color: #ffffff;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+/* Food price */
+
+.dish-price-border p {
+    color: #f4bd43;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Food quantity */
+
+.dish-quantity-border p {
+    color: #bcbcbc;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.dish-quantity-border span {
+    color: #ffffff;
+    margin-left: 7px;
+    font-weight: bold;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background-color: #191c1f;
+    border-top: 1px solid #34393d;
+    padding: 45px 6% 18px;
+}
+
+.footer-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.3fr;
+    gap: 50px;
+    padding-bottom: 35px;
+}
+
+/* Footer brand */
+
+.footer-brand-border {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.restaurant-logo-border img {
+    width: 45px;
+    height: 45px;
+}
+
+.restaurant-name-border h2 {
+    color: #f4bd43;
+    font-size: 20px;
+}
+
+.restaurant-description-border p {
+    color: #aaaaaa;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 280px;
+}
+
+/* Footer quick links */
+
+.footer-quick-links-border {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-quick-links-border a {
+    color: #bbbbbb;
+    font-size: 14px;
+    text-transform: capitalize;
+    transition: 0.3s ease;
+}
+
+.footer-quick-links-border a:hover {
+    color: #f4bd43;
+}
+
+/* Footer contact */
+
+.footer-contact-info-border {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.contact-heading-border h2 {
+    color: #f4bd43;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.footer-contact-info-border h3 {
+    font-size: 13px;
+    color: #e5e5e5;
+    margin-bottom: 5px;
+}
+
+.footer-contact-info-border p,
+.footer-contact-info-border a {
+    color: #aaaaaa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-contact-info-border a:hover {
+    color: #f4bd43;
+}
+
+.contact-social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* Copyright */
+
+.copyright {
+    border-top: 1px solid #34393d;
+    padding-top: 18px;
+    text-align: center;
+}
+
+.copyright-text p {
+    color: #999999;
+    font-size: 12px;
+}
+
+/* =================================
+   TABLET RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+
+    header {
+        padding: 18px 3%;
+    }
+
+    .navbar {
+        gap: 16px;
+    }
+
+    main {
+        padding: 0 22px;
+    }
+
+    .main-status-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+    .main-status-bar > div:nth-child(3)::after {
+        display: none;
+    }
+
+    .main-status-bar > div:nth-child(4)::after {
+        display: block;
+    }
+
+    .footer-container {
+        gap: 25px;
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 18px 5%;
+    }
+
+    .nav_heading h1 {
+        font-size: 20px;
+    }
+
+    .navbar {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px 22px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 0 15px;
+    }
+
+    .tracking-hero-section {
+        padding: 45px 10px 30px;
+    }
+
+    .tracking-hero-section h2 {
+        font-size: 28px;
+    }
+
+    .tracking-hero-section p {
+        font-size: 13px;
+    }
+
+    .order-info-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .order-info-section > div {
+        padding: 17px;
+    }
+
+    .order-info-section p {
+        font-size: 19px;
+    }
+
+    .order-progress-section {
+        padding: 22px 15px;
+        margin-bottom: 30px;
+    }
+
+    .main-heading-border {
+        margin-bottom: 30px;
+    }
+
+    .main-heading-border h3 {
+        font-size: 20px;
+    }
+
+    /* Vertical progress timeline */
+
+    .main-status-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .main-status-bar > div {
+        min-height: 95px;
+        text-align: left;
+        padding: 0 0 25px 48px;
+    }
+
+    .main-status-bar > div::before {
+        left: 11px;
+        top: 0;
+        transform: translateX(-50%);
+    }
+
+    .main-status-bar > div::after {
+        left: 11px;
+        top: 24px;
+        width: 2px;
+        height: calc(100% - 24px);
+    }
+
+    .main-status-bar > div:nth-child(3)::after {
+        display: block;
+    }
+
+    .main-status-bar > div:last-child::after {
+        display: none;
+    }
+
+    .main-status-bar h4 {
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+
+    .main-status-bar p {
+        font-size: 12px;
+    }
+
+    .main-heading h3 {
+        font-size: 21px;
+    }
+
+    /* Food item cards */
+
+    .items-section article {
+        grid-template-columns: 75px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .dish-image-border {
+        grid-row: 1 / 4;
+    }
+
+    .dish-image-border img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .dish-name-border {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .dish-name-border h3 {
+        font-size: 15px;
+    }
+
+    .dish-price-border {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .dish-price-border p {
+        font-size: 15px;
+    }
+
+    .dish-quantity-border {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    footer {
+        padding: 35px 7% 18px;
+    }
+}
+
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .tracking-hero-section h2 {
+        font-size: 25px;
+    }
+
+    .order-progress-section {
+        padding: 18px 12px;
+    }
+
+    .items-section article {
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .dish-image-border img {
+        width: 65px;
+        height: 65px;
+    }
+
+}

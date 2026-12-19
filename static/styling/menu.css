@@ -17,6 +17,13 @@ html {
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: #121212;
+    background-image:
+        linear-gradient(rgba(18, 18, 18, 0.72), rgba(18, 18, 18, 0.82)),
+        url("../images/main_bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: #ffffff;
     line-height: 1.6;
     overflow-x: hidden;
@@ -46,7 +53,7 @@ header {
     width: 100%;
     min-height: 85px;
     padding: 15px 7%;
-    background-color: #1c1c1c;
+    background-color: rgba(20, 20, 20, 0.96);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -65,6 +72,11 @@ header {
     width: 50px;
     height: 50px;
     object-fit: contain;
+
+    /* Golden color matching Smart Restaurant */
+    filter: brightness(0) saturate(100%)
+            invert(79%) sepia(67%) saturate(650%)
+            hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 .nav_heading h1 {
@@ -101,6 +113,9 @@ header {
     width: 30px;
     height: 30px;
     object-fit: contain;
+    filter: brightness(0) saturate(100%)
+        invert(79%) sepia(67%) saturate(650%)
+        hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 .nav-cart-border h4 {
@@ -112,18 +127,10 @@ header {
    3. MENU HERO SECTION
 ===================================== */
 
-/* .menu-hero-section {
-    text-align: center;
-    padding: 65px 7%;
-    background-color: #181818;
-} */
-
 .menu-hero-section {
     text-align: center;
     padding: 65px 7%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-color: transparent;
 }
 
 .menu-hero-section .hero-heading-border h2 {
@@ -134,7 +141,7 @@ header {
 
 .menu-hero-section .hero-description-border p {
     font-size: 17px;
-    color: #cccccc;
+    color: #eeeeee;
 }
 
 
@@ -159,7 +166,7 @@ header {
     align-items: center;
     gap: 12px;
     padding: 12px 16px;
-    background-color: #202020;
+    background-color: rgba(32, 32, 32, 0.90);
     border: 1px solid #444444;
     border-radius: 8px;
 }
@@ -221,9 +228,9 @@ header {
 .food-category-section button {
     min-width: 90px;
     padding: 10px 20px;
-    border: 1px solid #444444;
+    border: 1px solid #b58c2b;
     border-radius: 25px;
-    background-color: #202020;
+    background-color: rgba(32, 32, 32, 0.90);
     color: #ffffff;
     font-weight: 600;
     cursor: pointer;
@@ -263,7 +270,7 @@ header {
 .dish-lemonade {
     min-width: 0;
     padding: 20px;
-    background-color: #202020;
+    background-color: rgba(25, 25, 25, 0.91);
     border: 1px solid #383838;
     border-radius: 12px;
     display: flex;
@@ -405,7 +412,7 @@ header {
 ===================================== */
 
 footer {
-    background-color: #101010;
+    background-color: rgba(16, 16, 16, 0.97);
     padding: 55px 7% 0;
     border-top: 1px solid #333333;
 }
@@ -424,10 +431,15 @@ footer {
 }
 
 .restaurant-logo-border img {
-    width: 50px;
-    height: 50px;
+    width: 75px;
+    height: 75px;
     object-fit: contain;
     margin-bottom: 10px;
+
+    /* Same golden color as navbar chef hat */
+    filter: brightness(0) saturate(100%)
+            invert(79%) sepia(67%) saturate(650%)
+            hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 .restaurant-name-border h2 {
@@ -537,7 +549,6 @@ footer {
     .footer-container {
         grid-template-columns: 1fr 1fr;
     }
-
 }
 
 
@@ -546,6 +557,10 @@ footer {
 ===================================== */
 
 @media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
 
     header {
         flex-direction: column;
@@ -639,13 +654,14 @@ footer {
     }
 
     .restaurant-logo-border img {
+        width: 85px;
+        height: 85px;
         margin: 0 auto 10px;
     }
 
     .footer-quick-links-border {
         align-items: center;
     }
-
 }
 
 
@@ -696,5 +712,4 @@ footer {
     .dish-image-border {
         height: 190px;
     }
-
 }

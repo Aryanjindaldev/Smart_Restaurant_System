@@ -11,9 +11,22 @@
 
 body {
     background-color: #101010;
+    background-image:
+        linear-gradient(
+            rgba(12, 12, 12, 0.78),
+            rgba(12, 12, 12, 0.84)
+        ),
+        url("../images/main_bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
     color: #ffffff;
     font-family: Arial, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
@@ -36,8 +49,10 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 15px 7%;
-    background-color: #181818;
+    background-color: rgba(20, 20, 20, 0.94);
     border-bottom: 1px solid #333333;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .logo-container {
@@ -47,7 +62,14 @@ header {
 }
 
 .nav_logo img {
-    width: 45px;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+
+    /* Golden chef-hat logo */
+    filter: brightness(0) saturate(100%)
+            invert(79%) sepia(67%) saturate(650%)
+            hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 .nav_heading h1 {
@@ -59,6 +81,7 @@ header {
     display: flex;
     align-items: center;
     gap: 30px;
+    flex-wrap: wrap;
 }
 
 .navbar a {
@@ -78,7 +101,12 @@ header {
 }
 
 .nav-cart-border img {
-    width: 25px;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%)
+        invert(79%) sepia(67%) saturate(650%)
+        hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 
@@ -89,7 +117,7 @@ header {
 .cart-hero-section {
     text-align: center;
     padding: 60px 20px;
-    background-color: #181818;
+    background-color: rgba(18, 18, 18, 0.48);
 }
 
 .cart-heading-border h2 {
@@ -129,18 +157,14 @@ header {
 
 .cart-item-container article {
     display: grid;
-
     grid-template-columns: 100px minmax(100px, 1fr) auto auto 35px;
-
     grid-template-rows: auto auto;
-
     align-items: center;
     column-gap: 18px;
     row-gap: 2px;
-
     padding: 20px;
 
-    background-color: #202020;
+    background-color: rgba(32, 32, 32, 0.94);
     border: 1px solid #383838;
     border-radius: 12px;
 
@@ -278,7 +302,7 @@ header {
 .order-summary-border {
     padding: 25px;
 
-    background-color: #202020;
+    background-color: rgba(32, 32, 32, 0.94);
     border: 1px solid #383838;
     border-radius: 12px;
 
@@ -383,7 +407,7 @@ header {
 ========================================= */
 
 footer {
-    background-color: #181818;
+    background-color: rgba(10, 10, 10, 0.96);
     border-top: 1px solid #333333;
     padding: 45px 7% 15px;
 }
@@ -406,7 +430,14 @@ footer {
 }
 
 .restaurant-logo-border img {
-    width: 45px;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+
+    /* Golden footer logo */
+    filter: brightness(0) saturate(100%)
+            invert(79%) sepia(67%) saturate(650%)
+            hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 .restaurant-name-border h2 {
@@ -600,5 +631,16 @@ footer {
 
     footer {
         padding: 35px 20px 15px;
+    }
+
+    .footer-brand-border {
+        align-items: center;
+        text-align: center;
+    }
+
+    .restaurant-logo-border img {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto;
     }
 }

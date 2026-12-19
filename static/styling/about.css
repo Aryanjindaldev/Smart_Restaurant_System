@@ -77,7 +77,12 @@ header {
 }
 
 .nav-cart-border img {
-    width: 25px;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%)
+        invert(79%) sepia(67%) saturate(650%)
+        hue-rotate(2deg) brightness(101%) contrast(95%);
 }
 
 

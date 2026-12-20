@@ -179,19 +179,39 @@ scrollTopButton.addEventListener("click", () => {
 ===================================================== */
 
 const homepageDishes = document.querySelectorAll(
-    ".dish-pizza, .dish-burger, .dish-pasta"
+    ".featured-section .dish-pizza, .featured-section .dish-burger, .featured-section .dish-pasta"
 );
+
 
 homepageDishes.forEach(card => {
     const button = card.querySelector(".cart-button-border button");
 
-    if (!button) return;
+    // Menu page: Add dish to cart only through its button.
+    if (button) {
+        button.addEventListener("click", () => {
+            const dish = getDishDetails(card);
+            if (dish) addToCart(dish);
+        });
+    }
 
-    button.addEventListener("click", () => {
-        const dish = getDishDetails(card);
-        if (dish) addToCart(dish);
-    });
+    // Homepage: Clicking a popular dish opens its menu section.
+    else if (document.querySelector(".featured-section")) {
+        card.style.cursor = "pointer";
+
+        card.addEventListener("click", () => {
+            if (card.classList.contains("dish-pizza")) {
+                window.location.href = "menu.html#pizza";
+            } 
+            else if (card.classList.contains("dish-burger")) {
+                window.location.href = "menu.html#burger";
+            } 
+            else if (card.classList.contains("dish-pasta")) {
+                window.location.href = "menu.html#pasta";
+            }
+        });
+    }
 });
+
 
 // Order Now button.
 
@@ -313,6 +333,8 @@ foodCards.forEach(card => {
    5. CART PAGE: cart.html
 ===================================================== */
 
+
+
 const cartContainer = document.querySelector(".cart-item-container");
 
 function updateCartPage() {
@@ -320,63 +342,84 @@ function updateCartPage() {
 
     const cart = getCart();
 
-    // Match existing cart cards by dish name.
-    const existingCards = cartContainer.querySelectorAll("article");
+    // Display all cart items dynamically.
+    cartContainer.innerHTML = "";
 
-    existingCards.forEach(card => {
-        const name = card.querySelector(".dish-name-border h3")
-            ?.textContent.trim();
+    cart.forEach(item => {
+        const card = document.createElement("article");
 
-        const item = cart.find(
-            entry => entry.name.toLowerCase() === (name || "").toLowerCase()
-        );
+        const slug = item.name.toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
 
-        if (!item) {
-            card.style.display = "none";
-            return;
-        }
+        card.className = "dish-" + slug;
 
-        card.style.display = "";
+        card.innerHTML = `
+            <div class="dish-image-border">
+                <img src="${item.image}" alt="${item.name}" width="100">
+            </div>
 
-        const quantity = card.querySelector(
-            ".quantity-value, .quantity-border span, .dish-quantity-border span"
-        );
+            <div class="dish-name-border">
+                <h3>${item.name}</h3>
+            </div>
 
-        if (quantity) quantity.textContent = item.quantity;
+            <div class="dish-price-border">
+                <p>₹${item.price}</p>
+            </div>
 
-        const itemTotal = card.querySelector(
-            ".item-total, .dish-total-border p"
-        );
+            <div class="quantity-control-border">
+                <div class="reduce-quantity">
+                    <button type="button">-</button>
+                </div>
 
-        if (itemTotal) {
-            itemTotal.textContent = "₹" + item.price * item.quantity;
-        }
+                <div class="quantity-border">
+                    <span>${item.quantity}</span>
+                </div>
+
+                <div class="increase-quantity">
+                    <button type="button">+</button>
+                </div>
+            </div>
+
+            <div class="item-total-border">
+                <p>₹${item.price * item.quantity}</p>
+            </div>
+
+            <div class="item-remove-border">
+                <button type="button" aria-label="Remove item">
+                    <img src="../static/images/delete.png"
+                         alt="Remove button" width="20">
+                </button>
+            </div>
+        `;
+
+        cartContainer.appendChild(card);
     });
 
-    // Update totals using the labels or common IDs when present.
+    // Calculate order summary.
     const subtotal = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity, 0
+        (sum, item) => sum + Number(item.price) * Number(item.quantity), 0
     );
 
     const gst = Math.round(subtotal * 0.05);
     const total = subtotal + gst;
 
-    const subtotalElement = document.querySelector(
-        "#subtotal, .subtotal-amount"
-    );
-
-    const gstElement = document.querySelector("#gst, .gst-amount");
-
-    const totalElement = document.querySelector(
-        "#total, .total-amount"
-    );
+    const subtotalElement = document.querySelector(".subtotal-border p");
+    const gstElement = document.querySelector(".gst-border p");
+    const totalElement = document.querySelector(".total-summary-border p");
 
     if (subtotalElement) subtotalElement.textContent = "₹" + subtotal;
     if (gstElement) gstElement.textContent = "₹" + gst;
     if (totalElement) totalElement.textContent = "₹" + total;
+
+    // Empty cart message.
+    if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+    }
 }
 
-// Handle quantity and remove buttons when their labels are +, -, or Remove.
+
+// Handle quantity and remove buttons.
 
 if (cartContainer) {
     cartContainer.addEventListener("click", event => {
@@ -392,39 +435,46 @@ if (cartContainer) {
         if (!name) return;
 
         const cart = getCart();
+
         const item = cart.find(
             entry => entry.name.toLowerCase() === name.toLowerCase()
         );
 
         if (!item) return;
 
-        const action = button.textContent.trim().toLowerCase();
-
-        if (action === "+" || action === "add") {
+        // Increase quantity.
+        if (button.closest(".increase-quantity")) {
             item.quantity++;
-        } else if (action === "-" || action === "−") {
+        }
+
+        // Decrease quantity.
+        else if (button.closest(".reduce-quantity")) {
             item.quantity--;
 
             if (item.quantity <= 0) {
                 const updated = cart.filter(
                     entry => entry.name.toLowerCase() !== name.toLowerCase()
                 );
+
                 saveCart(updated);
                 updateCartPage();
                 return;
             }
-        } else if (
-            action.includes("remove") ||
-            button.classList.contains("remove-item")
-        ) {
+        }
+
+        // Remove item.
+        else if (button.closest(".item-remove-border")) {
             const updated = cart.filter(
                 entry => entry.name.toLowerCase() !== name.toLowerCase()
             );
+
             saveCart(updated);
             updateCartPage();
             showMessage("Item removed from cart.");
             return;
-        } else {
+        }
+
+        else {
             return;
         }
 
@@ -433,7 +483,8 @@ if (cartContainer) {
     });
 }
 
-// Checkout button: create a demo order and open tracking page.
+
+// Checkout button.
 
 const checkoutButton = document.querySelector("#checkout-button");
 
@@ -457,12 +508,33 @@ if (checkoutButton) {
             items: cart,
             total: subtotal + gst,
             status: "Received",
-            createdAt: new Date().toLocaleString()
+            createdAt: new Date().toISOString()
         };
 
+        // Save the latest order for the tracking page.
         localStorage.setItem(ORDER_KEY, JSON.stringify(order));
-        localStorage.removeItem(CART_KEY);
 
+        // Save all orders for the owner dashboard.
+        const ORDERS_KEY = "restaurantOrders";
+
+        let allOrders = [];
+
+        try {
+            allOrders = JSON.parse(
+                localStorage.getItem(ORDERS_KEY)
+            ) || [];
+        } catch {
+             allOrders = [];
+        }
+
+        allOrders.push(order);
+
+        localStorage.setItem(
+           ORDERS_KEY,
+            JSON.stringify(allOrders)
+        );
+
+        localStorage.removeItem(CART_KEY);
         window.location.href = "tracking.html";
     });
 }
@@ -484,8 +556,12 @@ if (document.querySelector(".about-section")) {
    7. LOGIN PAGE: login.html
 ===================================================== */
 
-// Show or hide password when a suitable toggle exists.
 
+// Temporary demo owner credentials.
+const OWNER_ID = "owner@smartrestaurant.com";
+const OWNER_PASSWORD = "Owner@123";
+
+// Show or hide password.
 const passwordInput = document.querySelector(
     'input[type="password"], #password'
 );
@@ -499,101 +575,238 @@ if (passwordInput && passwordToggle) {
         const hidden = passwordInput.type === "password";
 
         passwordInput.type = hidden ? "text" : "password";
-
-        if (passwordToggle.tagName === "BUTTON") {
-            passwordToggle.textContent = hidden ? "Hide" : "Show";
-        }
     });
 }
 
-// Basic front-end form validation only.
-// Flask must perform real authentication.
-
+// Validate owner login.
 const loginForm = document.querySelector("form");
 
-if (loginForm && document.querySelector('input[type="password"]')) {
+if (loginForm && passwordInput) {
     loginForm.addEventListener("submit", event => {
-        const inputs = loginForm.querySelectorAll("input");
+        event.preventDefault();
 
-        let valid = true;
+        const usernameInput = loginForm.querySelector(
+            'input[type="email"], input[type="text"], #email, #username'
+        );
 
-        inputs.forEach(input => {
-            if (
-                input.type !== "checkbox" &&
-                input.type !== "submit" &&
-                !input.value.trim()
-            ) {
-                input.style.borderColor = "#ff5555";
-                valid = false;
-            } else {
-                input.style.borderColor = "";
-            }
-        });
-
-        if (!valid) {
-            event.preventDefault();
-            showMessage("Please fill in all required fields.");
+        if (!usernameInput || !usernameInput.value.trim() ||
+            !passwordInput.value.trim()) {
+            showMessage("Please enter your Owner ID and Password.");
             return;
         }
 
-        // Do not pretend that this is secure authentication.
-        // Connect this form to Flask before using it for a real owner login.
+        const enteredID = usernameInput.value.trim().toLowerCase();
+        const enteredPassword = passwordInput.value;
+
+        if (
+            enteredID === OWNER_ID.toLowerCase() &&
+            enteredPassword === OWNER_PASSWORD
+        ) {
+            showMessage("Login successful!");
+
+            setTimeout(() => {
+                window.location.href = "dashboard.html";
+            }, 700);
+        } else {
+            showMessage("Incorrect Owner ID or Password.");
+            passwordInput.value = "";
+        }
     });
 }
+
+
 
 
 /* =====================================================
    8. OWNER DASHBOARD: dashboard.html
 ===================================================== */
 
-// Sidebar menu toggle, if a toggle button is present.
-
 const dashboardSidebar = document.querySelector(".sidebar-border");
 const dashboardMenuButton = document.querySelector(".menu-icon-border");
 
+// Sidebar open / close.
 if (dashboardSidebar && dashboardMenuButton) {
+    dashboardMenuButton.style.cursor = "pointer";
+
     dashboardMenuButton.addEventListener("click", () => {
         dashboardSidebar.classList.toggle("sidebar-open");
     });
 }
 
-// Search/filter dashboard table rows if a search input exists.
+// Dashboard data.
+function updateOwnerDashboard() {
+    if (!dashboardSidebar) return;
 
-const dashboardSearch = document.querySelector(
-    "#order-search, .order-search"
-);
+    let orders = [];
 
-const orderRows = document.querySelectorAll(
-    ".order-table-border tbody tr"
-);
+    try {
+        orders = JSON.parse(
+            localStorage.getItem("restaurantOrders")
+        ) || [];
+    } catch {
+        orders = [];
+    }
 
-if (dashboardSearch) {
-    dashboardSearch.addEventListener("input", () => {
-        const query = dashboardSearch.value.toLowerCase();
+    const today = new Date().toDateString();
 
-        orderRows.forEach(row => {
-            row.style.display = row.textContent.toLowerCase().includes(query)
-                ? ""
-                : "none";
-        });
+    // Today's orders.
+    const todaysOrders = orders.filter(order => {
+        const date = new Date(order.createdAt);
+        return !Number.isNaN(date.getTime()) &&
+            date.toDateString() === today;
     });
+
+    // Calculate statistics.
+    const totalOrders = orders.length;
+
+    const pendingOrders = orders.filter(order =>
+        order.status !== "Completed"
+    ).length;
+
+    const completedOrders = orders.filter(order =>
+        order.status === "Completed"
+    ).length;
+
+    const todaysSales = todaysOrders.reduce(
+        (sum, order) => sum + Number(order.total || 0), 0
+    );
+
+    // Update dashboard cards.
+    document.querySelector("#total-orders-count").textContent =
+        totalOrders;
+
+    document.querySelector("#today-sales-amount").textContent =
+        "₹" + todaysSales;
+
+    document.querySelector("#pending-orders-count").textContent =
+        pendingOrders;
+
+    document.querySelector("#completed-orders-count").textContent =
+        completedOrders;
+
+    // Update recent orders table.
+    const tableBody = document.querySelector(
+        "#dashboard-orders-body"
+    );
+
+    if (tableBody) {
+        tableBody.innerHTML = "";
+
+        const recentOrders = [...orders].reverse().slice(0, 5);
+
+        recentOrders.forEach(order => {
+            const row = document.createElement("tr");
+
+            const items = (order.items || [])
+                .map(item => item.name)
+                .join(", ");
+
+            const values = [
+                "#" + order.id,
+                "Guest",
+                items || "No items",
+                "₹" + order.total,
+                order.status || "Received"
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const actionCell = document.createElement("td");
+            const viewButton = document.createElement("button");
+
+            viewButton.type = "button";
+            viewButton.style.background = "transparent";
+            viewButton.style.border = "none";
+            viewButton.style.color = "#f4bd43";
+            viewButton.style.display = "inline-flex";
+            viewButton.style.alignItems = "center";
+            viewButton.style.gap = "5px";
+            viewButton.style.fontSize = "12px";
+            viewButton.style.cursor = "pointer";
+
+            const eyeIcon = document.createElement("img");
+            eyeIcon.src = "../static/images/view.png";
+            eyeIcon.alt = "View";
+            eyeIcon.width = 17;
+
+            viewButton.append(eyeIcon, document.createTextNode("View"));
+
+            viewButton.addEventListener("click", () => {
+                showMessage(
+                    "Order #" + order.id +
+                    " | " + items +
+                    " | Total: ₹" + order.total
+                );
+            });
+
+            actionCell.appendChild(viewButton);
+            row.appendChild(actionCell);
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Update notifications.
+    const notificationList = document.querySelector(
+        "#dashboard-notifications-list"
+    );
+
+    if (notificationList) {
+        notificationList.innerHTML = "";
+
+        const recentNotifications = [...orders].reverse().slice(0, 4);
+
+        recentNotifications.forEach(order => {
+            const notification = document.createElement("div");
+            notification.className = "dashboard-notification-item";
+
+            const dot = document.createElement("img");
+            dot.src = "../static/images/circle.png";
+            dot.alt = "Notification";
+
+            const details = document.createElement("div");
+            details.className = "notification-details";
+
+            const heading = document.createElement("h5");
+            heading.textContent = "Order";
+
+            const orderId = document.createElement("p");
+            orderId.textContent = "#" + order.id;
+
+            const time = document.createElement("h6");
+            time.textContent = "Recent";
+
+            const status = document.createElement("h5");
+            status.className = "notification-status";
+            status.textContent = order.status || "Received";
+
+            details.append(heading, orderId, time);
+            notification.append(dot, details, status);
+
+            notificationList.appendChild(notification);
+        });
+    }
 }
-
-// Quick-action buttons navigate to matching dashboard sections/pages.
-
-document.querySelectorAll(".quick-actions-border button").forEach(button => {
+// Quick actions.
+document.querySelectorAll(
+    ".quick-actions-border button"
+).forEach(button => {
     button.addEventListener("click", () => {
         const text = button.textContent.toLowerCase();
 
         if (text.includes("menu")) {
-            showMessage("Menu management will be connected to Flask.");
+            showMessage("Menu management will be connected next.");
         } else if (text.includes("table")) {
-            showMessage("Table management will be connected to Flask.");
+            showMessage("Table management will be connected next.");
         } else if (text.includes("review")) {
-            showMessage("Reviews will be connected to the database.");
+            showMessage("Review management will be connected next.");
         }
     });
 });
+
 
 
 /* =====================================================
@@ -615,12 +828,32 @@ function updateTrackingPage() {
 
     if (!order) return;
 
+    // Update order information.
     const orderId = document.querySelector(".order-id-border p");
+    const orderDate = document.querySelector(".order-date-border p");
     const orderTotal = document.querySelector(".order-total-border p");
 
-    if (orderId) orderId.textContent = "#" + order.id;
-    if (orderTotal) orderTotal.textContent = "₹" + order.total;
+    if (orderId) {
+        orderId.textContent = "#" + order.id;
+    }
 
+    if (orderDate && order.createdAt) {
+        const date = new Date(order.createdAt);
+
+        if (!Number.isNaN(date.getTime())) {
+            orderDate.textContent = date.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }).toUpperCase();
+        }
+    }
+
+    if (orderTotal) {
+        orderTotal.textContent = "₹" + order.total;
+    }
+
+    // Update order progress.
     const stages = [
         "Received",
         "Accepted",
@@ -643,6 +876,7 @@ function updateTrackingPage() {
 
     stageElements.forEach((selector, index) => {
         const element = trackingSection.querySelector(selector);
+
         if (!element) return;
 
         element.classList.remove("completed", "active");
@@ -654,33 +888,68 @@ function updateTrackingPage() {
         }
     });
 
-    // Update the tracking page's displayed items when possible.
+    // Display all ordered food items dynamically.
     const summary = document.querySelector(".items-section");
 
-    if (summary && order.items) {
-        summary.querySelectorAll("article").forEach(card => {
-            const name = card.querySelector(".dish-name-border h3")
-                ?.textContent.trim();
+    if (summary && Array.isArray(order.items)) {
+        summary.innerHTML = "";
 
-            const item = order.items.find(
-                entry => entry.name.toLowerCase() === (name || "").toLowerCase()
+        order.items.forEach(item => {
+            const card = document.createElement("article");
+
+            const slug = item.name.toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "");
+
+            card.className = "dish-" + slug;
+
+            const image = document.createElement("img");
+            image.src = item.image || "";
+            image.alt = item.name;
+            image.width = 100;
+
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "dish-image-border";
+            imageContainer.appendChild(image);
+
+            const nameContainer = document.createElement("div");
+            nameContainer.className = "dish-name-border";
+
+            const nameHeading = document.createElement("h3");
+            nameHeading.textContent = item.name;
+            nameContainer.appendChild(nameHeading);
+
+            const priceContainer = document.createElement("div");
+            priceContainer.className = "dish-price-border";
+
+            const priceText = document.createElement("p");
+            priceText.textContent = "₹" + item.price;
+            priceContainer.appendChild(priceText);
+
+            const quantityContainer = document.createElement("div");
+            quantityContainer.className = "dish-quantity-border";
+
+            const quantityText = document.createElement("p");
+            quantityText.textContent = "Quantity: ";
+
+            const quantity = document.createElement("span");
+            quantity.textContent = item.quantity;
+
+            quantityText.appendChild(quantity);
+            quantityContainer.appendChild(quantityText);
+
+            card.append(
+                imageContainer,
+                nameContainer,
+                priceContainer,
+                quantityContainer
             );
 
-            if (!item) {
-                card.style.display = "none";
-                return;
-            }
-
-            card.style.display = "";
-
-            const quantity = card.querySelector(
-                ".dish-quantity-border span, .dish-quantiy-border span"
-            );
-
-            if (quantity) quantity.textContent = item.quantity;
+            summary.appendChild(card);
         });
     }
 }
+
 
 
 /* =====================================================
@@ -690,5 +959,6 @@ function updateTrackingPage() {
 updateCartCounter();
 updateCartPage();
 updateTrackingPage();
+updateOwnerDashboard();
 
 console.log("Smart Restaurant System JavaScript loaded successfully!");

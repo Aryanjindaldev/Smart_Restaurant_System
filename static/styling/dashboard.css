@@ -721,3 +721,85 @@ footer {
         display: none;
     }
 }
+
+/* ==============================
+   FUNCTIONAL SIDEBAR TOGGLE
+================================= */
+
+.sidebar-border {
+    transition: width 0.3s ease, min-width 0.3s ease,
+                padding 0.3s ease;
+}
+
+.sidebar-border.sidebar-open {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    overflow: hidden;
+    border-right: none;
+}
+
+.menu-icon-border {
+    cursor: pointer;
+}
+
+/* Mobile sidebar collapse */
+@media (max-width: 700px) {
+    .sidebar-border.sidebar-open {
+        width: 100%;
+        height: 0;
+        min-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        overflow: hidden;
+        border: none;
+    }
+}
+
+
+/* Notification horizontal layout */
+
+#dashboard-notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.dashboard-notification-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dashboard-notification-item > img {
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.notification-details {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-details h5,
+.notification-details p,
+.notification-details h6 {
+    margin: 0;
+}
+
+.notification-status {
+    color: #8be3a0;
+    white-space: nowrap;
+    margin: 0;
+}

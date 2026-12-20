@@ -434,3 +434,29 @@ form {
     }
 }
 
+
+/* Keep login inputs dark, including browser autofill */
+
+input[type="email"],
+input[type="text"],
+input[type="password"] {
+    background-color: #26313a;
+    color: #ffffff;
+    caret-color: #f5c542;
+}
+
+input[type="email"]:-webkit-autofill,
+input[type="text"]:-webkit-autofill,
+input[type="password"]:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #26313a inset;
+    caret-color: #f5c542;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+input[type="email"]:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    color: #ffffff;
+}

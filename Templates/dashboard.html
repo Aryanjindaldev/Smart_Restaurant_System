@@ -73,25 +73,25 @@
                 <div class="total-orders-border">
                     <img src="../static/images/cart.png" width="30">
                     <h4>Total Orders</h4>
-                    <h3>24</h3>
+                    <h3 id="total-orders-count">0</h3>
                     <h5>+12%</h5>
                 </div>
                 <div class="todays-sales-border">
                     <img src="../static/images/ruppe.png" width="30">
                     <h4>Today's Sales</h4>
-                    <h3>₹4850</h3>
+                    <h3 id="today-sales-amount">₹0</h3>
                     <h5>+18%</h5>
                 </div>
                 <div class="pending-orders-border">
                     <img src="../static/images/sand-clock.png" width="30">
                     <h4>Pending Order</h4>
-                    <h3>6</h3>
+                    <h3 id="pending-orders-count">0</h3>
                     <h5>No change</h5>
                 </div>
                 <div class="completed-orders-border">
                     <img src="../static/images/checked.png" width="30">
                     <h4>Completed Orders</h4>
-                    <h3>18</h3>
+                    <h3 id="completed-orders-count">0</h3>
                     <h5>+10%</h5>
                 </div>
             </section>
@@ -101,64 +101,18 @@
                     <h3>Recent Orders</h3>
                     <button class="view-order">View All Orders</button>
                     <table class="order-table-border">
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Customer</th>
-                            <th>Items</th>
-                            <th>Total</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                        <tr>
-                            <td>#3TTV35</td>
-                            <td>Rohan sharma</td>
-                            <td>Pizza, Coke</td>
-                            <td>₹489</td>
-                            <td>Preparing</td>
-                            <td>
-                                <img src="../static/images/view.png" width="20">View
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#3VE73G</td>
-                            <td>Rohan Bhatia</td>
-                            <td>Pizza, Burger</td>
-                            <td>₹396</td>
-                            <td>Completed</td>
-                            <td>
-                                <img src="../static/images/view.png" width="20">View
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#54ETWY</td>
-                            <td>Aryan jindal</td>
-                            <td>Burger</td>
-                            <td>₹70</td>
-                            <td>Served</td>
-                            <td>
-                                <img src="../static/images/view.png" width="20">View
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#3G3563</td>
-                            <td>Anish Yadav</td>
-                            <td>Pasta, Lemonade</td>
-                            <td>₹249</td>
-                            <td>Accepted</td>
-                            <td>
-                                <img src="../static/images/view.png" width="20">View
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>#3367RF</td>
-                            <td>Sohan Kumar</td>
-                            <td>Fries, Burger</td>
-                            <td>₹199</td>
-                            <td>Ready</td>
-                            <td>
-                                <img src="../static/images/view.png" width="20">View
-                            </td>
-                        </tr>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-orders-body">
+                        </tbody>
                     </table>
                 </div>
                 <div class="notification-section-border">
@@ -166,34 +120,7 @@
                     <h3>Notifications</h3>
                     <button class="view notifications">View All</button>
                     <div class="notification-list-border">
-                        <div class="first-notification-border">
-                            <img src="../static/images/circle.png" alt="circle icon" width="10">
-                            <h5>Order</h5>
-                            <p>#3367RF</p>
-                            <h6>2 min ago</h6>
-                            <h5>New</h5>
-                        </div>
-                        <div class="second-notification-border">
-                            <img src="../static/images/circle.png" alt="circle icon" width="10">
-                            <h5>Order</h5>
-                            <p>#3G3563</p>
-                            <h6>4 min ago</h6>
-                            <h5>Accepted</h5>
-                        </div>
-                        <div class="third-notification-border">
-                            <img src="../static/images/circle.png" alt="circle icon" width="10">
-                            <h5>Order</h5>
-                            <p>#3VE73G</p>
-                            <h6>8 min ago</h6>
-                            <h5>Ready</h5>
-                        </div>
-                        <div class="fourth-notification-border">
-                            <img src="../static/images/circle.png" alt="circle icon" width="10">
-                            <h5>Order</h5>
-                            <p>#3VE73G</p>
-                            <h6>12 min ago</h6>
-                            <h5>Served</h5>
-                        </div>
+                        <div id="dashboard-notifications-list"></div>
                     </div>
                 </div>
             </section>
